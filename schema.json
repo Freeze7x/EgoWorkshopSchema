@@ -1,0 +1,81 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": [
+        "name",
+        "description",
+        "tier",
+        "cost",
+        "script",
+        "creator"
+    ],
+    "properties": {
+        "name": {
+            "type": "string"
+        },
+        "id": {
+            "type": "string",
+            "description": "If provided, will be used as a key instead of the name property."
+        },
+        "creator": {
+            "type": "string"
+        },
+        "description": {
+            "type": "array",
+            "items": {
+                "type": "array",
+                "items": {
+                    "type": "string"
+                }
+            }
+        },
+        "tier": {
+            "type": "string",
+            "enum": [
+                "I",
+                "II",
+                "III",
+                "IV",
+                "V",
+                "EX"
+            ]
+        },
+        "keyword": {
+            "type": "string",
+            "enum": [
+                "Bleed",
+                "Burn",
+                "Tremor",
+                "Rupture",
+                "Sinking",
+                "Poise",
+                "Charge",
+                "Slash",
+                "Pierce",
+                "Blunt"
+            ]
+        },
+        "cost": {
+            "type": "number",
+            "default": 0
+        },
+        "script": {
+            "type": "string",
+            "pattern": "(.*?)\\.ts",
+            "description": "Relative location of the typescript file, relative to the folder this file belongs to. (e.g. `image.png`)",
+            "default": "script.ts"
+        },
+        "image": {
+            "type": "string",
+            "pattern": "(.*?)\\.(png|webp)",
+            "description": "Relative location of the image file, relative to the folder this file belongs to. (e.g. `image.png`)",
+            "default": "image.png"
+        },
+        "maxUpgrade": {
+            "type": "number",
+            "maximum": 3,
+            "minimum": 1,
+            "default": 1
+        }
+    }
+}
